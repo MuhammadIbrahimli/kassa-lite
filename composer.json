@@ -1,17 +1,31 @@
 {
     "name": "kassakit/billing-portal-lite",
-    "description": "Free plan picker and Polar checkout for Laravel. Upgrade to Kassa for plan changes, cancellations and invoices.",
+    "description": "Free subscription plan picker and Polar checkout for Laravel. Monthly/yearly plans, status page and a subscribed middleware.",
     "keywords": [
         "laravel",
         "polar",
+        "polar.sh",
         "billing",
         "subscriptions",
-        "merchant-of-record",
+        "checkout",
+        "billing-portal",
         "saas",
-        "billing-portal"
+        "merchant-of-record",
+        "laravel-package"
     ],
+    "homepage": "https://github.com/MuhammadIbrahimli/kassa-lite",
     "type": "library",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Kassakit",
+            "homepage": "https://muhammadibrahimli.github.io/kassa-lite/"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/MuhammadIbrahimli/kassa-lite/issues",
+        "source": "https://github.com/MuhammadIbrahimli/kassa-lite"
+    },
     "require": {
         "php": "^8.2",
         "illuminate/support": "^11.0|^12.0|^13.0",

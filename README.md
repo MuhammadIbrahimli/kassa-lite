@@ -2,22 +2,25 @@
 
 Free plan picker and checkout for Laravel apps that sell subscriptions through [Polar](https://polar.sh).
 
-Kassa Lite gives your customers a `/billing` page where they pick a plan (monthly or yearly) and pay with Polar's checkout. After payment they come straight back to your app with the subscription saved.
+Kassa Lite gives your customers a `/billing` page where they pick a plan (monthly or yearly) and pay with Polar's checkout. After payment they come straight back to your app with the subscription saved, and a middleware keeps paid routes for paying customers.
 
-It is built on the free [danestves/laravel-polar](https://github.com/danestves/laravel-polar) package.
+It is built on the free [danestves/laravel-polar](https://github.com/danestves/laravel-polar) package, which handles Polar's API and webhooks.
 
 ## What's included
 
 - Plan picker with a monthly/yearly switch and a "popular" badge
-- Polar checkout and sync on return
+- Polar checkout and sync on return, so the subscription shows before the webhook arrives
 - Current subscription status (active, trial, past due, ending)
 - `kassa.subscribed` middleware to gate paid features, optionally per plan
 - Bill a team instead of the user
 - English, Russian, Azerbaijani and Turkish; light and dark mode
+- Plain Blade and CSS, no front-end build step
 
-## Need more?
+## Requirements
 
-The full **[Kassa](https://muhammadibrahimli.github.io/kassa-lite/)** adds plan changes with proration, cancel and resume, payment methods, and an invoice list with downloads. It installs over Lite with no code changes.
+- PHP 8.2+
+- Laravel 11, 12 or 13
+- A Polar account (the sandbox works for testing)
 
 ## Install
 
@@ -27,7 +30,40 @@ php artisan polar:install
 php artisan vendor:publish --tag=kassa-config
 ```
 
-Add the `Billable` trait from laravel-polar to your `User` model, then list your plans in `config/kassa.php`:
+`polar:install` publishes laravel-polar's config and migrations and offers to run them.
+
+Add your Polar keys to `.env`. Start with the sandbox:
+
+```dotenv
+POLAR_SERVER=sandbox
+POLAR_ACCESS_TOKEN=...
+POLAR_WEBHOOK_SECRET=...
+```
+
+In the Polar dashboard, add a webhook pointing at `https://your-app.test/polar/webhook`, and exclude `polar/*` from CSRF in `bootstrap/app.php`:
+
+```php
+->withMiddleware(function (Middleware $middleware) {
+    $middleware->validateCsrfTokens(except: ['polar/*']);
+})
+```
+
+The [laravel-polar README](https://github.com/danestves/laravel-polar#webhooks) lists the webhook events to enable.
+
+Add the `Billable` trait to your `User` model:
+
+```php
+use Danestves\LaravelPolar\Billable;
+
+class User extends Authenticatable
+{
+    use Billable;
+}
+```
+
+## List your plans
+
+Create one Polar product per plan and interval, then put their ids in `config/kassa.php`. `php artisan polar:products` lists the ids.
 
 ```php
 'plans' => [
@@ -43,7 +79,9 @@ Add the `Billable` trait from laravel-polar to your `User` model, then list your
 ],
 ```
 
-Plans with no product id are hidden, so you can keep the config in git and set ids per environment.
+Plans with no product id are hidden, so you can keep the config in git and set ids per environment. `price` is display text only; Polar always charges the price set on the product.
+
+Open `/billing` while signed in and you'll see your plans.
 
 ## Gate features
 
@@ -54,12 +92,28 @@ Route::middleware(['auth', 'kassa.subscribed:pro'])->group(...);
 
 Browsers are sent to the billing page; JSON requests get HTTP 402.
 
+## Bill a team
+
+```php
+use Kassakit\BillingPortal\Kassa;
+
+Kassa::resolveBillableUsing(fn ($request) => $request->user()->currentTeam);
+```
+
+Put this in a service provider's `boot` method, and add `Billable` to the `Team` model.
+
 ## Customise
 
 ```bash
 php artisan vendor:publish --tag=kassa-views
 php artisan vendor:publish --tag=kassa-lang
 ```
+
+Change the URL with `KASSA_PATH`, and the name, logo and accent colour under `brand` in `config/kassa.php`.
+
+## Need more?
+
+Kassa Lite covers signing up. The paid **[Kassa](https://muhammadibrahimli.github.io/kassa-lite/)** adds what customers need after that: plan changes with proration, cancel and resume, payment methods, and an invoice list with downloads. It uses the same config and views and replaces Lite with no code changes. One-time payment, from $49.
 
 ## Tests
 
