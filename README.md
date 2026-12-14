@@ -25,10 +25,12 @@ It is built on the free [danestves/laravel-polar](https://github.com/danestves/l
 ## Install
 
 ```bash
-composer require kassakit/billing-portal-lite
+composer require kassakit/billing-portal-lite -W
 php artisan polar:install
 php artisan vendor:publish --tag=kassa-config
 ```
+
+`-W` lets Composer use Guzzle 7, which laravel-polar needs. A fresh Laravel 13 app starts with Guzzle 8, and without `-W` the install stops with a Guzzle conflict.
 
 `polar:install` publishes laravel-polar's config and migrations and offers to run them.
 
@@ -48,7 +50,9 @@ In the Polar dashboard, add a webhook pointing at `https://your-app.test/polar/w
 })
 ```
 
-The [laravel-polar README](https://github.com/danestves/laravel-polar#webhooks) lists the webhook events to enable.
+Enable at least these events: `subscription.created`, `subscription.updated`, `subscription.active`, `subscription.canceled`, `subscription.uncanceled`, `subscription.revoked`, `subscription.past_due`, `order.created`, `order.paid`, `order.updated`, `order.refunded`. The [laravel-polar README](https://github.com/danestves/laravel-polar#webhooks) lists every event it handles.
+
+Polar's webhooks are processed on your queue, so keep a worker running (`php artisan queue:work`). For local testing you can set `QUEUE_CONNECTION=sync` instead.
 
 Add the `Billable` trait to your `User` model:
 
