@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 (not released yet)
+## v0.1.0 (2026-12-14)
 
 - Plan picker, Polar checkout and sync on return
 - Subscription status, `kassa.subscribed` middleware, custom billable (teams)
