@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kassa: billing portal for Laravel + Polar</title>
+<meta name="description" content="Drop-in subscription billing portal for Laravel apps that sell with Polar: plans, checkout, plan changes, cancel and resume, invoices.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<header><b>Kassa</b><nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
+
+<div class="hero">
+  <h1>Billing pages for Laravel + Polar, done.</h1>
+  <p>Plans, checkout, plan changes, cancellations and invoices for your Polar-powered SaaS. Install, list your plans, ship.</p>
+  <a class="btn p" href="#pricing">From $49</a>
+  <a class="btn" href="https://github.com/MuhammadIbrahimli/kassa-lite">Try the free Lite</a>
+</div>
+
+<section>
+  <h2>Why Kassa</h2>
+  <div class="g">
+    <div class="c"><h3>Polar takes care of payments</h3><p>As your merchant of record, Polar handles sales tax and pays you out, including in many countries where Stripe won't open you an account.</p></div>
+    <div class="c"><h3>Kassa takes care of the screens</h3><p>The billing page your customers use every month: pick a plan, switch, cancel, resume, update a card, download invoices.</p></div>
+    <div class="c"><h3>Code you own</h3><p>Plain Blade and CSS inside your app. No extra service, no monthly fee, no front-end build step.</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Everything a billing page needs</h2>
+  <div class="g">
+    <div class="c"><h3>Plan picker</h3><p>Monthly and yearly switch, feature lists, a "popular" badge.</p></div>
+    <div class="c"><h3>Checkout and sync</h3><p>Polar's checkout, then straight back to your app with the subscription saved.</p></div>
+    <div class="c"><h3>Change plan</h3><p>Prorated on the next invoice, or charged now. Your choice in config.</p></div>
+    <div class="c"><h3>Cancel and resume</h3><p>Cancel at period end, keep access until then, resume with one click.</p></div>
+    <div class="c"><h3>Cards and invoices</h3><p>Payment methods through Polar's secure portal; invoice list with PDF download.</p></div>
+    <div class="c"><h3>Gate paid features</h3><p><code>kassa.subscribed</code> middleware, optionally per plan. JSON requests get a 402.</p></div>
+    <div class="c"><h3>Team billing</h3><p>Bill a team or workspace instead of the user with one line.</p></div>
+    <div class="c"><h3>Four languages</h3><p>English, Russian, Azerbaijani and Turkish included. Light and dark mode.</p></div>
+    <div class="c"><h3>Tested</h3><p>Feature tests included; every Polar call is faked, so they run offline.</p></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Three steps</h2>
+<pre>composer require kassakit/billing-portal
+php artisan polar:install
+php artisan vendor:publish --tag=kassa-config</pre>
+<pre>// config/kassa.php
+'plans' => [
+    ['key' => 'pro', 'name' => 'Pro',
+     'monthly' => ['product_id' => env('KASSA_PRO_MONTHLY'), 'price' => '$29'],
+     'yearly'  => ['product_id' => env('KASSA_PRO_YEARLY'),  'price' => '$290']],
+],</pre>
+  <p class="muted">Your customers now manage their subscription at <code>/billing</code>. Works with PHP 8.2+ and Laravel 11, 12 and 13. Built on the free <a href="https://github.com/danestves/laravel-polar">danestves/laravel-polar</a> package.</p>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <div class="g">
+    <div class="c"><h3>Single project</h3><div class="price">$49</div><p>One deployed application. 12 months of updates.</p><p><span class="btn">Checkout opens soon</span></p></div>
+    <div class="c"><h3>Unlimited projects</h3><div class="price">$99</div><p>Every app you or your company builds. 12 months of updates.</p><p><span class="btn">Checkout opens soon</span></p></div>
+  </div>
+  <p class="muted">One-time payment, processed by Polar. 14-day refund if Kassa doesn't work for you.</p>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <h3>Is this a hosted service?</h3><p>No. It's a Composer package you install and host in your own app.</p>
+  <h3>Does it work with Inertia, Vue or React?</h3><p>Yes. The billing portal is its own Blade page, so it runs next to any front end.</p>
+  <h3>How do I get updates?</h3><p>After purchase you get access to the private repository and install it with Composer.</p>
+  <h3>Is Kassa made by Polar or Laravel?</h3><p>No. Kassa is an independent product and is not affiliated with Polar or Laravel.</p>
+</section>
+
+<footer>Kassa · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · Support: reply to your purchase email</footer>
+</div>
+</body>
+</html>

@@ -17,7 +17,7 @@ It is built on the free [danestves/laravel-polar](https://github.com/danestves/l
 
 ## Need more?
 
-The full **Kassa** adds plan changes with proration, cancel and resume, payment methods, and an invoice list with downloads. It installs over Lite with no code changes.
+The full **[Kassa](https://muhammadibrahimli.github.io/kassa-lite/)** adds plan changes with proration, cancel and resume, payment methods, and an invoice list with downloads. It installs over Lite with no code changes.
 
 ## Install
 
