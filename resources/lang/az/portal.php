@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Ödəniş',
-    'subtitle' => 'Tarifinizi, ödəniş üsulunu və hesab-fakturaları idarə edin.',
+    'subtitle' => 'Tarif seçin və abunəliyinizi izləyin.',
     'back' => 'Tətbiqə qayıt',
     'secure_payments' => 'Ödənişlər satıcı-agentimiz Polar tərəfindən təhlükəsiz emal olunur.',
     'terms' => 'Şərtlər',

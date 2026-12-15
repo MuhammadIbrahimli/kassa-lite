@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Faturalandırma',
-    'subtitle' => 'Planınızı, ödeme yönteminizi ve faturalarınızı yönetin.',
+    'subtitle' => 'Bir plan seçin ve aboneliğinizi takip edin.',
     'back' => 'Uygulamaya dön',
     'secure_payments' => 'Ödemeler, satıcı kaydımız Polar tarafından güvenle işlenir.',
     'terms' => 'Koşullar',

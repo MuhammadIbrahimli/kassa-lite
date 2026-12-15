@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Portal subtitle now says what Lite does (pick a plan, see your subscription). It used to mention payment methods and invoices, which are in the paid Kassa.
+
 ## v0.1.0 (2026-12-14)
 
 - Plan picker, Polar checkout and sync on return

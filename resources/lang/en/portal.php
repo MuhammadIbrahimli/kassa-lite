@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Billing',
-    'subtitle' => 'Manage your plan, payment method and invoices.',
+    'subtitle' => 'Choose a plan and see your subscription.',
     'back' => 'Back to app',
     'secure_payments' => 'Payments are processed securely by Polar, our merchant of record.',
     'terms' => 'Terms',
