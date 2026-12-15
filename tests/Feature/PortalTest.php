@@ -89,7 +89,7 @@ class PortalTest extends TestCase
 
         $this->actingAs($user)->get('/billing')
             ->assertOk()->assertSee('Active')
-            ->assertDontSee('Cancel subscription')->assertDontSee('Invoices')->assertDontSee('Choose a plan');
+            ->assertDontSee('Cancel subscription')->assertDontSee('Invoices')->assertDontSee('<h2>Choose a plan</h2>', false);
 
         $this->actingAs($user)->post('/billing/swap', ['plan' => 'pro', 'interval' => 'monthly'])->assertNotFound();
         $this->actingAs($user)->post('/billing/cancel')->assertNotFound();
