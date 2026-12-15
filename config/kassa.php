@@ -30,6 +30,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Checkout language
+    |--------------------------------------------------------------------------
+    |
+    | When true, Polar's checkout opens in your app's current locale if Polar
+    | offers that language (Spanish, German, French, Portuguese, Turkish and
+    | more). Otherwise Polar follows the customer's browser.
+    |
+    */
+
+    'checkout_locale' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Branding
     |--------------------------------------------------------------------------
     */

@@ -57,6 +57,34 @@ class PortalTest extends TestCase
         });
     }
 
+    public function test_checkout_opens_in_the_app_language_when_polar_offers_it(): void
+    {
+        $this->fakePolar('v1/checkouts/', $this->polarFixture('Checkout', ['url' => 'https://sandbox.polar.sh/checkout/abc']), 201);
+        $user = $this->user();
+
+        app()->setLocale('es');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc?locale=es');
+
+        app()->setLocale('pt_BR');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc?locale=pt-BR');
+
+        // English (most apps' default) and languages Polar has no checkout for: the browser decides.
+        app()->setLocale('en');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
+
+        app()->setLocale('az');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
+
+        config(['kassa.checkout_locale' => false]);
+        app()->setLocale('es');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
+    }
+
     public function test_subscribe_rejects_unknown_plan_or_interval(): void
     {
         $user = $this->user();
