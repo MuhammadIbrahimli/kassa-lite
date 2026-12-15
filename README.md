@@ -17,7 +17,7 @@ More screens (trial, past due, dark mode, phone) are on the [Kassa site](https:/
 - Current subscription status (active, trial, past due, ending)
 - `kassa.subscribed` middleware to gate paid features, optionally per plan
 - Bill a team instead of the user
-- English, Russian, Azerbaijani and Turkish; light and dark mode
+- Translatable: publish the language files to add yours (English, Russian, Azerbaijani and Turkish included); light and dark mode
 - Plain Blade and CSS, no front-end build step
 
 ## Requirements
