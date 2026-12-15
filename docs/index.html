@@ -5,17 +5,41 @@
 <title>Kassa: billing portal for Laravel + Polar</title>
 <meta name="description" content="Drop-in subscription billing portal for Laravel apps that sell with Polar: plans, checkout, plan changes, cancel and resume, invoices.">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kassa: billing pages for Laravel + Polar">
+<meta property="og:description" content="Plan picker, Polar checkout, subscription status and gated routes for Laravel. Free Lite under MIT, full Kassa from $49.">
+<meta property="og:url" content="https://muhammadibrahimli.github.io/kassa-lite/">
+<meta property="og:image" content="https://muhammadibrahimli.github.io/kassa-lite/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<div class="launch" id="launch">Launch offer: <b>30% off</b> both licences with code <code>LAUNCH30</code>, until 24 December 2026, 23:59 (UTC+4). <a href="#pricing">See pricing</a></div>
 <div class="w">
-<header><b>Kassa</b><nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
+<header><b>Kassa</b><nav><a href="#demo">Demo</a><a href="#features">Features</a><a href="#compare">Lite vs Kassa</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
 
 <div class="hero">
   <h1>Billing pages for Laravel + Polar, done.</h1>
   <p>Plans, checkout, plan changes, cancellations and invoices for your Polar-powered SaaS. Install, list your plans, ship.</p>
   <a class="btn p" href="#pricing">Buy from $49</a>
   <a class="btn" href="https://github.com/MuhammadIbrahimli/kassa-lite">Try the free Lite</a>
+  <img class="shot hero-gif" src="img/demo.gif" width="800" height="538" alt="Kassa Lite: a customer picks a plan, pays on Polar's checkout and comes back with an active subscription">
 </div>
+
+<section id="demo">
+  <h2>See it</h2>
+  <p class="muted">Real screens from the free Kassa Lite in a fresh Laravel 13 app with two sample plans. Your name, logo and colour go where "Acme SaaS" is.</p>
+  <div class="gal">
+    <figure class="wide"><img class="shot" src="img/plans.png" width="960" height="729" loading="lazy" alt="Plan picker with a monthly and yearly switch and a Popular badge"><figcaption>Plan picker with a monthly/yearly switch</figcaption></figure>
+    <figure><img class="shot" src="img/active.png" width="960" height="476" loading="lazy" alt="Active Pro subscription after checkout, with a thank-you message"><figcaption>Back from Polar's checkout: active</figcaption></figure>
+    <figure><img class="shot" src="img/trial.png" width="960" height="407" loading="lazy" alt="Starter plan on a trial, with the trial end date"><figcaption>On a trial</figcaption></figure>
+    <figure><img class="shot" src="img/cancelling.png" width="960" height="407" loading="lazy" alt="Subscription that cancels at the end of the period"><figcaption>Cancels at period end</figcaption></figure>
+    <figure><img class="shot" src="img/past-due.png" width="960" height="407" loading="lazy" alt="Subscription with a failed payment"><figcaption>Payment failed</figcaption></figure>
+    <figure><img class="shot" src="img/dark.png" width="960" height="729" loading="lazy" alt="Plan picker in dark mode"><figcaption>Dark mode follows the system</figcaption></figure>
+    <figure><img class="shot" src="img/azerbaijani.png" width="960" height="729" loading="lazy" alt="Plan picker in Azerbaijani"><figcaption>English, Russian, Azerbaijani, Turkish</figcaption></figure>
+    <figure class="phone"><img class="shot" src="img/mobile.png" width="390" height="1029" loading="lazy" alt="Plan picker on a phone"><figcaption>On a phone</figcaption></figure>
+  </div>
+  <p class="muted">Plan changes, cancel and resume, cards and invoices are in the paid Kassa. See the table below.</p>
+</section>
 
 <section>
   <h2>Why Kassa</h2>
@@ -55,14 +79,56 @@ php artisan vendor:publish --tag=kassa-config</pre>
   <p class="muted">Your customers now manage their subscription at <code>/billing</code>. Works with PHP 8.2+ and Laravel 11, 12 and 13. Built on the free <a href="https://github.com/danestves/laravel-polar">danestves/laravel-polar</a> package.</p>
 </section>
 
+<section id="compare">
+  <h2>Lite vs Kassa</h2>
+  <div class="tw"><table class="cmp">
+    <thead><tr><th></th><th>Kassa Lite</th><th>Kassa</th></tr></thead>
+    <tbody>
+      <tr><td>Plan picker, monthly/yearly switch</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Polar checkout and sync on return</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Status: active, trial, past due, ending</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td><code>kassa.subscribed</code> middleware, per plan</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Team billing</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>4 languages, light and dark mode</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Change plan with proration</td><td class="n">No</td><td class="y">Yes</td></tr>
+      <tr><td>Cancel and resume</td><td class="n">No</td><td class="y">Yes</td></tr>
+      <tr><td>Payment methods (Polar's secure portal)</td><td class="n">No</td><td class="y">Yes</td></tr>
+      <tr><td>Invoice list with PDF download</td><td class="n">No</td><td class="y">Yes</td></tr>
+      <tr><td>Licence</td><td>MIT, free</td><td>One-time, from $49</td></tr>
+      <tr><td>Updates</td><td>Public on GitHub</td><td>12 months included</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Kassa uses the same config and views as Lite, so you can start with Lite and switch later with no code changes.</p>
+  <p><a class="btn" href="https://github.com/MuhammadIbrahimli/kassa-lite">Get Kassa Lite</a> <a class="btn p" href="#pricing">Get Kassa</a></p>
+</section>
+
 <section id="pricing">
   <h2>Pricing</h2>
   <div class="g">
-    <div class="c"><h3>Single project</h3><div class="price">$49</div><p>One deployed application. 12 months of updates.</p><p><a class="btn p" href="https://buy.polar.sh/polar_cl_QuvLP06gNOapvrRWSz1WFv1zSDL3yyN21MiMf2LvHCv">Buy</a></p></div>
-    <div class="c"><h3>Unlimited projects</h3><div class="price">$99</div><p>Every app you or your company builds. 12 months of updates.</p><p><a class="btn p" href="https://buy.polar.sh/polar_cl_QuvLP06gNOapvrRWSz1WFv1zSDL3yyN21MiMf2LvHCv">Buy</a></p></div>
+    <div class="c"><h3>Single project</h3><div class="price">$49</div><p>One deployed application. 12 months of updates.</p><p><a class="btn p buy" href="https://buy.polar.sh/polar_cl_QuvLP06gNOapvrRWSz1WFv1zSDL3yyN21MiMf2LvHCv?product_id=1deb8353-8edf-4691-b35c-a0b84b1610a6">Buy</a></p></div>
+    <div class="c"><h3>Unlimited projects</h3><div class="price">$99</div><p>Every app you or your company builds. 12 months of updates.</p><p><a class="btn p buy" href="https://buy.polar.sh/polar_cl_QuvLP06gNOapvrRWSz1WFv1zSDL3yyN21MiMf2LvHCv?product_id=f4f9b2d3-b515-4bfb-94ad-43c679cc1c00">Buy</a></p></div>
   </div>
   <p class="muted">One-time payment, processed by Polar. 14-day refund if Kassa doesn't work for you.</p>
+  <p class="launch-note" id="launch-note">Launch offer: the Buy buttons fill in <code>LAUNCH30</code> for 30% off, until 24 December 2026, 23:59 (UTC+4).</p>
   <div class="c"><h3>What you get after purchase</h3><p>A license key in your Polar receipt, and a GitHub invite to the private Kassa repository. Accept the invite with the GitHub account you entered at checkout, then install with Composer.</p></div>
+</section>
+
+<!-- Testimonials: add a section here once the first customers agree to be quoted.
+<section id="reviews">
+  <h2>What developers say</h2>
+  <div class="g"></div>
+</section>
+-->
+
+<section id="news">
+  <h2>Get updates</h2>
+  <p class="muted">New Kassa features and Lite releases by email, about once a month. No spam, unsubscribe any time.</p>
+  <form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/muhammadibrahimli" method="post" target="_blank">
+    <label for="bd-email" class="sr">Email</label>
+    <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
+    <input type="hidden" name="embed" value="1">
+    <button class="btn p" type="submit">Subscribe</button>
+  </form>
 </section>
 
 <section id="faq">
@@ -76,5 +142,16 @@ php artisan vendor:publish --tag=kassa-config</pre>
 
 <footer>Kassa · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · Support: reply to your purchase email</footer>
 </div>
+<script>
+// Launch offer: show the banner and prefill the code until 24 Dec 2026 23:59 Baku time (UTC+4).
+(function () {
+  var live = Date.now() < Date.parse('2026-12-24T23:59:00+04:00');
+  if (!live) {
+    ['launch', 'launch-note'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+    return;
+  }
+  document.querySelectorAll('a.buy').forEach(function (a) { a.href += '&discount_code=LAUNCH30'; });
+})();
+</script>
 </body>
 </html>

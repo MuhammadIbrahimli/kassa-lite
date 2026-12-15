@@ -6,6 +6,10 @@ Kassa Lite gives your customers a `/billing` page where they pick a plan (monthl
 
 It is built on the free [danestves/laravel-polar](https://github.com/danestves/laravel-polar) package, which handles Polar's API and webhooks.
 
+![Kassa Lite: pick a plan, pay on Polar's checkout, come back with an active subscription](https://raw.githubusercontent.com/MuhammadIbrahimli/kassa-lite/main/docs/img/demo.gif)
+
+More screens (trial, past due, dark mode, phone) are on the [Kassa site](https://muhammadibrahimli.github.io/kassa-lite/#demo).
+
 ## What's included
 
 - Plan picker with a monthly/yearly switch and a "popular" badge
