@@ -59,7 +59,7 @@ class PortalController extends Controller
                 ->withSuccessUrl(route('kassa.success').'?checkout_id={CHECKOUT_ID}')
                 ->withReturnUrl(route('kassa.show'));
 
-            return redirect()->away($checkout->url(), 303);
+            return redirect()->away($this->withCheckoutLocale($checkout->url()), 303);
         });
     }
 
@@ -114,6 +114,20 @@ class PortalController extends Controller
         }
 
         return [$plan, $data['interval']];
+    }
+
+    /**
+     * Open Polar's checkout in the language the portal is shown in, when Polar offers it.
+     */
+    protected function withCheckoutLocale(string $url): string
+    {
+        $locale = Kassa::checkoutLocale(app()->getLocale());
+
+        if ($locale === null) {
+            return $url;
+        }
+
+        return $url.(str_contains($url, '?') ? '&' : '?').'locale='.rawurlencode($locale);
     }
 
     /**

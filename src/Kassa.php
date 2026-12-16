@@ -59,6 +59,34 @@ class Kassa
     }
 
     /**
+     * Languages Polar's checkout page can show, keyed by Laravel locale. English is left out
+     * on purpose: it is the default of most apps, so Polar chooses the locale instead.
+     *
+     * @see https://polar.sh/docs/features/checkout/localization
+     */
+    public const CHECKOUT_LOCALES = [
+        'nl' => 'nl', 'es' => 'es', 'fr' => 'fr', 'sv' => 'sv', 'de' => 'de',
+        'hu' => 'hu', 'it' => 'it', 'pt_br' => 'pt', 'pt' => 'pt-PT', 'pt_pt' => 'pt-PT',
+        'ko' => 'ko', 'ja' => 'ja', 'tr' => 'tr', 'pl' => 'pl', 'zh_tw' => 'zh-TW',
+    ];
+
+    /**
+     * The Polar checkout language for a Laravel locale, or null to let Polar choose.
+     */
+    public static function checkoutLocale(?string $locale): ?string
+    {
+        if (! config('kassa.checkout_locale', true) || $locale === null || $locale === '') {
+            return null;
+        }
+
+        $locale = strtolower(str_replace('-', '_', $locale));
+
+        return static::CHECKOUT_LOCALES[$locale]
+            ?? static::CHECKOUT_LOCALES[explode('_', $locale)[0]]
+            ?? null;
+    }
+
+    /**
      * The subscription type the portal manages.
      */
     public static function subscriptionType(): string

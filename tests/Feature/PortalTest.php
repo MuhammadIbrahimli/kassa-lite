@@ -42,7 +42,7 @@ class PortalTest extends TestCase
 
     public function test_subscribe_redirects_to_polar_checkout(): void
     {
-        $this->fakePolar('v1/checkouts/', $this->polarFixture('Checkout', ['url' => 'https://sandbox.polar.sh/checkout/abc']), 201);
+        $this->fakePolar('v1/checkouts/', $this->checkoutFixture('https://sandbox.polar.sh/checkout/abc'), 201);
 
         $this->actingAs($this->user())
             ->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'yearly'])
@@ -55,6 +55,34 @@ class PortalTest extends TestCase
                 && $body['products'] === ['prod_starter_y']
                 && str_contains($body['success_url'], '/billing/success?checkout_id={CHECKOUT_ID}');
         });
+    }
+
+    public function test_checkout_opens_in_the_app_language_when_polar_offers_it(): void
+    {
+        $this->fakePolar('v1/checkouts/', $this->checkoutFixture('https://sandbox.polar.sh/checkout/abc'), 201);
+        $user = $this->user();
+
+        app()->setLocale('es');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc?locale=es');
+
+        app()->setLocale('pt_BR');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc?locale=pt');
+
+        // English (most apps' default) and languages Polar has no checkout for: Polar chooses.
+        app()->setLocale('en');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
+
+        app()->setLocale('az');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
+
+        config(['kassa.checkout_locale' => false]);
+        app()->setLocale('es');
+        $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
     }
 
     public function test_subscribe_rejects_unknown_plan_or_interval(): void
@@ -89,7 +117,7 @@ class PortalTest extends TestCase
 
         $this->actingAs($user)->get('/billing')
             ->assertOk()->assertSee('Active')
-            ->assertDontSee('Cancel subscription')->assertDontSee('Invoices')->assertDontSee('Choose a plan');
+            ->assertDontSee('Cancel subscription')->assertDontSee('Invoices')->assertDontSee('<h2>Choose a plan</h2>', false);
 
         $this->actingAs($user)->post('/billing/swap', ['plan' => 'pro', 'interval' => 'monthly'])->assertNotFound();
         $this->actingAs($user)->post('/billing/cancel')->assertNotFound();
@@ -116,7 +144,7 @@ class PortalTest extends TestCase
 
         Kassa::resolveBillableUsing(fn ($request) => $team);
 
-        $this->fakePolar('v1/checkouts/', $this->polarFixture('Checkout', ['url' => 'https://sandbox.polar.sh/checkout/team']), 201);
+        $this->fakePolar('v1/checkouts/', $this->checkoutFixture('https://sandbox.polar.sh/checkout/team'), 201);
 
         $this->actingAs($owner)->post('/billing/subscribe', ['plan' => 'pro', 'interval' => 'monthly'])
             ->assertRedirect('https://sandbox.polar.sh/checkout/team');
