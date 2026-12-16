@@ -32,3 +32,10 @@ footer{padding:32px 0;color:var(--m);font-size:14px;border-top:1px solid var(--b
 .sub input[type=email]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--b);border-radius:10px;font:inherit;background:var(--bg);color:var(--t)}
 .sub .btn{margin:0;cursor:pointer;font:inherit;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Dec 16 fixes: phone header, screenshots read as pictures, dark-mode link contrast */
+.hero-fig{margin:36px auto 0;max-width:800px}.hero-fig .hero-gif{margin:0 auto}
+.hero-fig figcaption{color:var(--m);font-size:14px;margin-top:12px}
+a.zoom{display:block;cursor:zoom-in}
+.c .btn{margin:4px 0}
+@media (max-width:640px){header{flex-wrap:wrap;gap:8px}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{margin:0}.hero{padding:36px 0 28px}.hero p{font-size:17px}}
+@media (prefers-color-scheme:dark){:root{--l:#a5b4fc}a{color:var(--l)}.btn{color:var(--t)}.btn.p{color:#fff}.launch a{color:#fff}.launch-note code{color:var(--l)}.cmp .y{color:#34d399}.hero-gif{box-shadow:none}}
