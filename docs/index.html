@@ -35,14 +35,16 @@
     <figure><img class="shot" src="img/cancelling.png" width="960" height="407" loading="lazy" alt="Subscription that cancels at the end of the period"><figcaption>Cancels at period end</figcaption></figure>
     <figure><img class="shot" src="img/past-due.png" width="960" height="407" loading="lazy" alt="Subscription with a failed payment"><figcaption>Payment failed</figcaption></figure>
     <figure><img class="shot" src="img/dark.png" width="960" height="729" loading="lazy" alt="Plan picker in dark mode"><figcaption>Dark mode follows the system</figcaption></figure>
-    <figure><img class="shot" src="img/azerbaijani.png" width="960" height="729" loading="lazy" alt="Plan picker in Azerbaijani"><figcaption>English, Russian, Azerbaijani, Turkish</figcaption></figure>
+    <figure><img class="shot" src="img/plans-yearly.png" width="960" height="729" loading="lazy" alt="Plan picker showing yearly prices"><figcaption>Yearly prices with one click</figcaption></figure>
     <figure class="phone"><img class="shot" src="img/mobile.png" width="390" height="1029" loading="lazy" alt="Plan picker on a phone"><figcaption>On a phone</figcaption></figure>
   </div>
   <p class="muted">Plan changes, cancel and resume, cards and invoices are in the paid Kassa. See the table below.</p>
 </section>
 
-<section>
-  <h2>Why Kassa</h2>
+<section id="why-kassa">
+  <h2>Why Kassa if Polar has a Customer Portal?</h2>
+  <p class="muted">Polar's <a href="https://polar.sh/features/subscriptions#the-customer-portal">Customer Portal</a> already handles subscriptions, payment methods and invoices. If linking to it or embedding it is enough, use Polar on its own.</p>
+  <p class="muted">Choose Kassa when you want a native <code>/billing</code> page in Laravel that matches your app. Lite adds a branded plan picker and subscription status. The paid Kassa adds plan changes, cancellations and invoice history. Polar still handles checkout and card management.</p>
   <div class="g">
     <div class="c"><h3>Polar takes care of payments</h3><p>As your merchant of record, Polar handles sales tax and pays you out, including in many countries where Stripe won't open you an account.</p></div>
     <div class="c"><h3>Kassa takes care of the screens</h3><p>The billing page your customers use every month: pick a plan, switch, cancel, resume, update a card, download invoices.</p></div>
@@ -60,7 +62,7 @@
     <div class="c"><h3>Cards and invoices</h3><p>Payment methods through Polar's secure portal; invoice list with PDF download.</p></div>
     <div class="c"><h3>Gate paid features</h3><p><code>kassa.subscribed</code> middleware, optionally per plan. JSON requests get a 402.</p></div>
     <div class="c"><h3>Team billing</h3><p>Bill a team or workspace instead of the user with one line.</p></div>
-    <div class="c"><h3>Four languages</h3><p>English, Russian, Azerbaijani and Turkish included. Light and dark mode.</p></div>
+    <div class="c"><h3>Translatable</h3><p>Every string is in a language file you can publish and translate. Ships with four languages. Light and dark mode.</p></div>
     <div class="c"><h3>Tested</h3><p>Feature tests included; every Polar call is faked, so they run offline.</p></div>
   </div>
 </section>
@@ -89,7 +91,7 @@ php artisan vendor:publish --tag=kassa-config</pre>
       <tr><td>Status: active, trial, past due, ending</td><td class="y">Yes</td><td class="y">Yes</td></tr>
       <tr><td><code>kassa.subscribed</code> middleware, per plan</td><td class="y">Yes</td><td class="y">Yes</td></tr>
       <tr><td>Team billing</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-      <tr><td>4 languages, light and dark mode</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Translatable, light and dark mode</td><td class="y">Yes</td><td class="y">Yes</td></tr>
       <tr><td>Change plan with proration</td><td class="n">No</td><td class="y">Yes</td></tr>
       <tr><td>Cancel and resume</td><td class="n">No</td><td class="y">Yes</td></tr>
       <tr><td>Payment methods (Polar's secure portal)</td><td class="n">No</td><td class="y">Yes</td></tr>

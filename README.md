@@ -10,6 +10,12 @@ It is built on the free [danestves/laravel-polar](https://github.com/danestves/l
 
 More screens (trial, past due, dark mode, phone) are on the [Kassa site](https://muhammadibrahimli.github.io/kassa-lite/#demo).
 
+## Why use Kassa if Polar has a Customer Portal?
+
+[Polar's Customer Portal](https://polar.sh/features/subscriptions#the-customer-portal) already handles plan changes, cancellations, payment methods and invoices. If linking to or embedding it fits your product, you don't need Kassa.
+
+Use **Kassa Lite** when you want a native `/billing` page developed in Laravel: your customers see your branded, translatable plan picker and subscription status in your app, then pay through Polar. Lite also includes middleware to gate paid routes. The paid Kassa adds in-app plan changes, cancellations, resume and invoice history; card management still uses Polar. Kassa doesn't replace the payment provider.
+
 ## What's included
 
 - Plan picker with a monthly/yearly switch and a "popular" badge
@@ -17,7 +23,7 @@ More screens (trial, past due, dark mode, phone) are on the [Kassa site](https:/
 - Current subscription status (active, trial, past due, ending)
 - `kassa.subscribed` middleware to gate paid features, optionally per plan
 - Bill a team instead of the user
-- English, Russian, Azerbaijani and Turkish; light and dark mode
+- Translatable: publish the language files to add yours (English, Russian, Azerbaijani and Turkish included); light and dark mode
 - Plain Blade and CSS, no front-end build step
 
 ## Requirements
@@ -90,6 +96,10 @@ Create one Polar product per plan and interval, then put their ids in `config/ka
 Plans with no product id are hidden, so you can keep the config in git and set ids per environment. `price` is display text only; Polar always charges the price set on the product.
 
 Open `/billing` while signed in and you'll see your plans.
+
+### Checkout language
+
+Enable **Localized Checkout** in your Polar organization's **Settings → Preview Features**. Kassa passes supported non-English app locales to Polar. For English or an unsupported app locale, Kassa leaves Polar's language selection unchanged. To turn off the locale override, set `checkout_locale` to `false` in `config/kassa.php`. See [Polar's supported locales](https://polar.sh/docs/features/checkout/localization).
 
 ## Gate features
 

@@ -4,7 +4,6 @@ namespace Kassakit\BillingPortal\Tests;
 
 use Danestves\LaravelPolar\LaravelPolar;
 use Danestves\LaravelPolar\LaravelPolarServiceProvider;
-use Danestves\LaravelPolar\Tests\Fixtures\PolarFixtures;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Http;
@@ -88,15 +87,47 @@ abstract class TestCase extends Orchestra
     }
 
     /**
-     * A spec-valid Polar payload, using laravel-polar's own generated fixtures.
+     * Synthetic checkout response. Keep this local: Composer's dist archive
+     * for laravel-polar does not include its development fixtures.
      */
-    protected function polarFixture(string $schema, array $overrides = []): array
+    protected function checkoutFixture(string $url): array
     {
-        if (! class_exists(PolarFixtures::class)) {
-            require_once dirname((new \ReflectionClass(LaravelPolar::class))->getFileName(), 2).'/tests/Fixtures/PolarFixtures.php';
-        }
-
-        return PolarFixtures::make($schema, $overrides);
+        return [
+            'id' => '00000000-0000-4000-8000-000000000001',
+            'organization_id' => '00000000-0000-4000-8000-000000000002',
+            'created_at' => '2026-01-01T00:00:00Z',
+            'expires_at' => '2026-01-01T01:00:00Z',
+            'status' => 'open',
+            'payment_processor' => 'stripe',
+            'client_secret' => 'fixture-only',
+            'url' => $url,
+            'success_url' => 'https://example.test/billing/success',
+            'amount' => 900,
+            'discount_amount' => 0,
+            'net_amount' => 900,
+            'total_amount' => 900,
+            'currency' => 'usd',
+            'allow_discount_codes' => false,
+            'require_billing_address' => false,
+            'is_discount_applicable' => false,
+            'is_free_product_price' => false,
+            'is_payment_required' => true,
+            'is_payment_setup_required' => true,
+            'is_payment_form_required' => true,
+            'is_business_customer' => false,
+            'payment_processor_metadata' => [],
+            'billing_address_fields' => [
+                'country' => 'required',
+                'state' => 'optional',
+                'city' => 'optional',
+                'postal_code' => 'optional',
+                'line1' => 'optional',
+                'line2' => 'optional',
+            ],
+            'metadata' => [],
+            'products' => [],
+            'customer_metadata' => [],
+        ];
     }
 
     protected function fakePolar(string $path, array $body = [], int $status = 200): void

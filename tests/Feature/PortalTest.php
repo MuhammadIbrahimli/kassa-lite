@@ -42,7 +42,7 @@ class PortalTest extends TestCase
 
     public function test_subscribe_redirects_to_polar_checkout(): void
     {
-        $this->fakePolar('v1/checkouts/', $this->polarFixture('Checkout', ['url' => 'https://sandbox.polar.sh/checkout/abc']), 201);
+        $this->fakePolar('v1/checkouts/', $this->checkoutFixture('https://sandbox.polar.sh/checkout/abc'), 201);
 
         $this->actingAs($this->user())
             ->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'yearly'])
@@ -59,7 +59,7 @@ class PortalTest extends TestCase
 
     public function test_checkout_opens_in_the_app_language_when_polar_offers_it(): void
     {
-        $this->fakePolar('v1/checkouts/', $this->polarFixture('Checkout', ['url' => 'https://sandbox.polar.sh/checkout/abc']), 201);
+        $this->fakePolar('v1/checkouts/', $this->checkoutFixture('https://sandbox.polar.sh/checkout/abc'), 201);
         $user = $this->user();
 
         app()->setLocale('es');
@@ -68,9 +68,9 @@ class PortalTest extends TestCase
 
         app()->setLocale('pt_BR');
         $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
-            ->assertRedirect('https://sandbox.polar.sh/checkout/abc?locale=pt-BR');
+            ->assertRedirect('https://sandbox.polar.sh/checkout/abc?locale=pt');
 
-        // English (most apps' default) and languages Polar has no checkout for: the browser decides.
+        // English (most apps' default) and languages Polar has no checkout for: Polar chooses.
         app()->setLocale('en');
         $this->actingAs($user)->post('/billing/subscribe', ['plan' => 'starter', 'interval' => 'monthly'])
             ->assertRedirect('https://sandbox.polar.sh/checkout/abc');
@@ -144,7 +144,7 @@ class PortalTest extends TestCase
 
         Kassa::resolveBillableUsing(fn ($request) => $team);
 
-        $this->fakePolar('v1/checkouts/', $this->polarFixture('Checkout', ['url' => 'https://sandbox.polar.sh/checkout/team']), 201);
+        $this->fakePolar('v1/checkouts/', $this->checkoutFixture('https://sandbox.polar.sh/checkout/team'), 201);
 
         $this->actingAs($owner)->post('/billing/subscribe', ['plan' => 'pro', 'interval' => 'monthly'])
             ->assertRedirect('https://sandbox.polar.sh/checkout/team');

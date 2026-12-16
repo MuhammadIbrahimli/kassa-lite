@@ -35,7 +35,8 @@ return [
     |
     | When true, Polar's checkout opens in your app's current locale if Polar
     | offers that language (Spanish, German, French, Portuguese, Turkish and
-    | more). Otherwise Polar follows the customer's browser.
+    | more). Enable Localized Checkout in your Polar organization first. When
+    | Kassa does not supply a locale, Polar uses its usual language selection.
     |
     */
 
