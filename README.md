@@ -28,8 +28,8 @@ Use **Kassa Lite** when you want a native `/billing` page developed in Laravel: 
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 11, 12 or 13
+- PHP 8.3+ (required by laravel-polar 3.5)
+- Laravel 12 or 13 recommended; CI covers both. The dependency constraints still accept Laravel 11, but a clean install can be blocked by Composer's security checks.
 - A Polar account (the sandbox works for testing)
 
 ## Install
