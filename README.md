@@ -28,8 +28,8 @@ Use **Kassa Lite** when you want a native `/billing` page developed in Laravel: 
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 11, 12 or 13
+- PHP 8.3+ (required by laravel-polar 3.5)
+- Laravel 12 or 13 recommended; CI covers both. The dependency constraints still accept Laravel 11, but a clean install can be blocked by Composer's security checks.
 - A Polar account (the sandbox works for testing)
 
 ## Install
@@ -94,6 +94,16 @@ Create one Polar product per plan and interval, then put their ids in `config/ka
 ```
 
 Plans with no product id are hidden, so you can keep the config in git and set ids per environment. `price` is display text only; Polar always charges the price set on the product.
+
+### Check the displayed prices before release
+
+With `POLAR_SERVER=sandbox`, sandbox product IDs in your plan configuration, and a sandbox `POLAR_ACCESS_TOKEN` with `products:read` scope:
+
+```bash
+php artisan kassa:check-prices
+```
+
+Run this in your sandbox app or an opt-in pre-release job. It only reads Polar products; it never starts checkout or changes prices. A nonzero exit means at least one configured plan interval could not be verified or did not match. It checks the amount, currency and monthly/yearly interval. Use a plain USD or EUR label such as `$29` or `EUR 29.00`, and one active fixed price per product. The check does not guess at custom labels, multiple prices, taxes or discounts. It does not verify the production catalog.
 
 Open `/billing` while signed in and you'll see your plans.
 
